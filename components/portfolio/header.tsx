@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUp } from "lucide-react";
 import { Menu } from "./menu";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progressBar = useSpring(scrollYProgress, {
@@ -75,6 +78,21 @@ export function Header() {
         />
       </motion.header>
 
+      {pathname !== "/" && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed bottom-24 right-6 z-40 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          aria-label="Scroll to top"
+        >
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ArrowUp className="w-4 h-4" />
+          </motion.div>
+          <span className="uppercase tracking-widest">Go Up</span>
+        </button>
+      )}
       <Menu />
     </>
   );

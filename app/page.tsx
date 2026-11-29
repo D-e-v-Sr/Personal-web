@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, ArrowDown, Star, Layers, Sparkles } from "lucide-react";
+import { ArrowUpRight, Star, Layers, Sparkles } from "lucide-react";
 import { Header } from "@/components/portfolio/header";
 import { PageTransition, FadeUp, TextReveal } from "@/components/portfolio/page-transition";
 import { MagneticButton } from "@/components/portfolio/magnetic-button";
@@ -19,7 +19,7 @@ export default function HomePage() {
     <>
       <Header />
       <PageTransition>
-        <main id="about" className="min-h-screen flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-40 pb-12 relative overflow-hidden">
+        <main id="about" className="h-screen flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-40 pb-12 relative overflow-hidden">
           <div className="site-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div
             className="soft-orb absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full pointer-events-none"
@@ -113,22 +113,6 @@ export default function HomePage() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
               </span>
             </motion.div>
-
-            <motion.a
-              href="#about"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.4 }}
-              className="group inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-            >
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <ArrowDown className="w-4 h-4" />
-              </motion.div>
-              <span className="uppercase tracking-widest">Scroll</span>
-            </motion.a>
           </div>
 
           <motion.div
