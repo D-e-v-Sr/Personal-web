@@ -1,10 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Header } from "@/components/portfolio/header";
 import { PageTransition, FadeUp, LineReveal, TextReveal } from "@/components/portfolio/page-transition";
 import { MagneticButton } from "@/components/portfolio/magnetic-button";
-import { WorldMap } from "@/components/portfolio/world-map";
+const WorldMap = dynamic(() => import("@/components/portfolio/world-map").then((m) => m.WorldMap), { ssr: false });
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
