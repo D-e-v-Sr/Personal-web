@@ -44,7 +44,7 @@ export function MacBookCode() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.6 }}
-      className="w-full max-w-sm md:max-w-md mx-auto"
+      className="w-full max-w-sm md:max-w-md"
     >
       <div className="rounded-2xl border border-border bg-card/80 shadow-2xl overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/40">

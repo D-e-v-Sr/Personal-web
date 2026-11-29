@@ -34,7 +34,7 @@ export default function HomePage() {
           <section aria-label="Hero" className="relative z-10 flex-1 flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="space-y-8 max-w-2xl">
               <div className="space-y-2">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tighter leading-[1] sm:leading-[0.85]">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter leading-[1] sm:leading-[0.85]">
                   <div>
                     <TextReveal delay={0.1}>Building</TextReveal>
                   </div>
