@@ -33,6 +33,7 @@ const socialLinks = [
   { label: "GitHub", href: "https://github.com/D-e-v-Sr", handle: "@D-e-v-Sr", icon: Github },
   { label: "LinkedIn", href: "https://linkedin.com/in/sharafukp", handle: "/in/sharafukp", icon: Linkedin },
   { label: "WhatsApp", href: "https://wa.me/+971543014975", handle: "+971 54 301 4975", icon: MessageCircle },
+  { label: "WhatsApp", href: "https://wa.me/+919048858558", handle: "+91 9048 85 85 58", icon: MessageCircle },
 ];
 
 const contactSchema = z.object({
@@ -215,29 +216,43 @@ export default function ContactPage() {
                     <p className="mb-5 text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground">
                       Elsewhere
                     </p>
-                    <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
-                      {socialLinks.map((link, index) => {
-                        const Icon = link.icon;
+                    <div className="grid gap-6 flex-col">
+                      {Object.entries(
+                        socialLinks.reduce<Record<string, typeof socialLinks>>((acc, link) => {
+                          acc[link.label] = [...(acc[link.label] ?? []), link];
+                          return acc;
+                        }, {})
+                      ).map(([label, links], groupIdx) => {
+                        const Icon = links[0].icon;
                         return (
-                          <motion.a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <motion.div
+                            key={label}
                             initial={{ opacity: 0, x: -16 }}
                             animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.55, delay: 0.75 + index * 0.08 }}
+                            transition={{ duration: 0.55, delay: 0.75 + groupIdx * 0.08 }}
                             className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 transition-colors hover:border-foreground/30 hover:bg-card"
                           >
                             <span className="flex min-w-0 items-center gap-3">
                               <Icon className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-accent" aria-hidden="true" />
                               <span className="min-w-0">
-                                <span className="block text-sm font-medium">{link.label}</span>
-                                <span className="block truncate text-xs text-muted-foreground">{link.handle}</span>
+                                <span className="block text-sm font-medium">{label}</span>
+                                <div className="mt-1 flex flex-col gap-1">
+                                  {links.map((l) => (
+                                    <a
+                                      key={l.handle}
+                                      href={l.href}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="block truncate text-xs text-muted-foreground hover:text-brand-accent transition-colors"
+                                    >
+                                      {l.handle}
+                                    </a>
+                                  ))}
+                                </div>
                               </span>
                             </span>
                             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-brand-accent" aria-hidden="true" />
-                          </motion.a>
+                          </motion.div>
                         );
                       })}
                     </div>
