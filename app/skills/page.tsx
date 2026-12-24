@@ -1,9 +1,80 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, Database, Gauge, GraduationCap, Server, Sparkles, Workflow } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Database,
+  Gauge,
+  GitBranch,
+  GraduationCap,
+  Laptop,
+  Palette,
+  Server,
+  Sparkles,
+  Terminal,
+  Workflow,
+} from "lucide-react";
+import {
+  siAntdesign,
+  siChakraui,
+  siCloudflare,
+  siCypress,
+  siDocker,
+  siFigma,
+  siFirebase,
+  siGithub,
+  siGithubactions,
+  siGraphql,
+  siHtml5,
+  siJest,
+  siJavascript,
+  siMongodb,
+  siMui,
+  siMysql,
+  siNodedotjs,
+  siNextdotjs,
+  siPhp,
+  siPostgresql,
+  siReact,
+  siSass,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siWebpack,
+  siWordpress,
+} from "simple-icons";
 import { Header } from "@/components/portfolio/header";
+import SimpleIcon from "@/components/ui/simple-icon";
 import { PageTransition, FadeUp, LineReveal, StaggerContainer } from "@/components/portfolio/page-transition";
+
+const skillLogos: Record<string, any> = {
+  "React.js": siReact,
+  "Next.js": siNextdotjs,
+  "TypeScript": siTypescript,
+  "JavaScript (ES6+)": siJavascript,
+  "HTML5 / CSS3": siHtml5,
+  "Tailwind CSS": siTailwindcss,
+  "SASS/SCSS": siSass,
+  "Material UI": siMui,
+  "Ant Design": siAntdesign,
+  "Node.js": siNodedotjs,
+  PHP: siPhp,
+  GraphQL: siGraphql,
+  "RESTful APIs": siNodedotjs,
+  MySQL: siMysql,
+  MongoDB: siMongodb,
+  Supabase: siSupabase,
+  Firebase: siFirebase,
+  "Git / GitHub": siGithub,
+  Docker: siDocker,
+  "CI/CD Pipelines": siGithubactions,
+  "Webpack / Parcel": siWebpack,
+  "Jest / Cypress": siJest,
+  Figma: siFigma,
+  WordPress: siWordpress,
+  Cloudflare: siCloudflare,
+};
 
 const skillCategories = [
   {
@@ -133,17 +204,21 @@ export default function SkillsPage() {
                         </div>
 
                         <ul className="relative mt-auto flex flex-wrap content-end gap-2 pt-10">
-                          {category.skills.map((skill, skillIndex) => (
-                            <motion.li
-                              key={skill}
-                              initial={{ opacity: 0, y: 8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.4, delay: 0.65 + categoryIndex * 0.1 + skillIndex * 0.035 }}
-                              className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-xs font-sans text-muted-foreground transition-colors hover:border-brand-accent/40 hover:text-foreground"
-                            >
-                              {skill}
-                            </motion.li>
-                          ))}
+                          {category.skills.map((skill, skillIndex) => {
+                            const Logo = skillLogos[skill];
+                            return (
+                              <motion.li
+                                key={skill}
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.4, delay: 0.65 + categoryIndex * 0.1 + skillIndex * 0.035 }}
+                                className="flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1.5 text-xs font-sans text-muted-foreground transition-colors hover:border-brand-accent/40 hover:text-foreground"
+                              >
+                                {Logo && <SimpleIcon icon={Logo} className="h-3 w-3" style={{ verticalAlign: "middle" }} aria-hidden="true" />}
+                                {skill}
+                              </motion.li>
+                            );
+                          })}
                         </ul>
                       </motion.article>
                     );

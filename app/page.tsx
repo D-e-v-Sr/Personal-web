@@ -19,7 +19,7 @@ export default function HomePage() {
     <>
       <Header />
       <PageTransition>
-        <main id="about" className="h-screen flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-40 pb-12 relative overflow-hidden">
+        <main id="about" className="min-h-screen md:h-screen flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-40 pb-12 relative overflow-y-auto md:overflow-hidden">
           <div className="site-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div
             className="soft-orb absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full pointer-events-none"

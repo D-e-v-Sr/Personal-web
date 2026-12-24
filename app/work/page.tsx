@@ -2,9 +2,66 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Globe2, Laptop, Store, User, Utensils } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Code2,
+  Globe2,
+  Laptop,
+  Palette,
+  Server,
+  Store,
+  Terminal,
+  Utensils,
+  User,
+} from "lucide-react";
+import {
+  siChakraui,
+  siCss,
+  siExpress,
+  siFirebase,
+  siHtml5,
+  siJavascript,
+  siMongodb,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siPhp,
+  siPostgresql,
+  siPrisma,
+  siRadixui,
+  siReact,
+  siShadcnui,
+  siSupabase,
+  siTailwindcss,
+  siWordpress,
+} from "simple-icons";
 import { Header } from "@/components/portfolio/header";
+import SimpleIcon from "@/components/ui/simple-icon";
 import { PageTransition, FadeUp, LineReveal } from "@/components/portfolio/page-transition";
+
+const tagLogos: Record<string, any> = {
+  "Next.js": siNextdotjs,
+  "Tailwind CSS": siTailwindcss,
+  "shadcn/ui": siShadcnui,
+  "Shadcn UI": siShadcnui,
+  "Node.js": siNodedotjs,
+  "Express.js": siExpress,
+  PostgreSQL: siPostgresql,
+  Prisma: siPrisma,
+  "Chakra UI": siChakraui,
+  "Radix UI": siRadixui,
+  MySQL: siMysql,
+  MongoDB: siMongodb,
+  Supabase: siSupabase,
+  "React.js": siReact,
+  Firebase: siFirebase,
+  WordPress: siWordpress,
+  PHP: siPhp,
+  JavaScript: siJavascript,
+  HTML: siHtml5,
+  CSS: siCss,
+};
 
 const projects = [
   {
@@ -118,7 +175,6 @@ export default function WorkPage() {
                       <div className="relative grid items-stretch gap-0 md:grid-cols-[1fr_auto]">
                         <Link href={project.link} className="grid min-h-[13rem] gap-6 p-6 sm:p-8 lg:p-10" aria-label={`View ${project.title}`}>
                           <div className="flex items-start justify-between gap-6">
-                            {/* Mobile: icon + date same line, title below left-aligned */}
                             <div className="flex flex-col gap-4 sm:hidden">
                               <div className="flex items-center gap-4">
                                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background/70 text-brand-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
@@ -128,7 +184,6 @@ export default function WorkPage() {
                               </div>
                               <h2 className="mt-4 text-xl font-medium leading-tight text-foreground transition-colors group-hover:text-brand-accent sm:text-2xl lg:text-3xl text-left">{project.title}</h2>
                             </div>
-                            {/* Desktop/Tablet: icon left, date+title stacked on right */}
                             <div className="hidden sm:flex items-center gap-4">
                               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background/70 text-brand-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
                                 <Icon className="h-5 w-5" aria-hidden="true" />
@@ -146,11 +201,15 @@ export default function WorkPage() {
                           <p className="max-w-2xl leading-relaxed text-muted-foreground">{project.description}</p>
 
                           <div className="flex flex-wrap gap-2 pt-1">
-                            {project.tags.map((tag) => (
-                              <span key={tag} className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-sans text-muted-foreground transition-colors group-hover:border-brand-accent/40 group-hover:text-foreground">
-                                {tag}
-                              </span>
-                            ))}
+                            {project.tags.map((tag) => {
+                              const Logo = tagLogos[tag];
+                              return (
+                                <span key={tag} className="flex items-center gap-1 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-sans text-muted-foreground transition-colors group-hover:border-brand-accent/40 group-hover:text-foreground">
+                                  {Logo && <SimpleIcon icon={Logo} className="h-3 w-3" style={{ verticalAlign: "middle" }} aria-hidden="true" />}
+                                  {tag}
+                                </span>
+                              );
+                            })}
                           </div>
                         </Link>
 
